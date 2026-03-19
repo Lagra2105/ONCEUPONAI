@@ -1,0 +1,7 @@
+*.mp4
+*.mov
+*.avi
+DerivedData/
+*.xcuserstate
+build/
+*.ipa

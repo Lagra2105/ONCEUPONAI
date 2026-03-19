@@ -1,0 +1,62 @@
+{
+  "en": {
+    "language": "en",
+    "template": "Create a kind and educational fairy tale for a child named {childName}, who is {childAge} years old.\nStory topic: {topic}.\n\nRequirements:\n- The story should be appropriate for age {childAge}\n- Include the child's name {childName} as the main character\n- The story should contain positive values and morals\n- Story length should be approximately {maxWords} words\n- Use simple and understandable language\n- The story should be engaging and captivating\n- Write the story in English",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "ru": {
+    "language": "ru",
+    "template": "Создай добрую и поучительную сказку для ребенка по имени {childName}, которому {childAge} лет.\nТема сказки: {topic}.\n\nТребования:\n- Сказка должна быть подходящей для возраста {childAge} лет\n- Включи имя ребенка {childName} как главного героя\n- Сказка должна содержать позитивные ценности и мораль\n- Длина сказки должна быть примерно {maxWords} слов\n- Используй простой и понятный язык\n- Сказка должна быть увлекательной и захватывающей\n- Напиши сказку на русском языке",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "es": {
+    "language": "es",
+    "template": "Crea un cuento de hadas amable y educativo para un niño llamado {childName}, que tiene {childAge} años.\nTema del cuento: {topic}.\n\nRequisitos:\n- El cuento debe ser apropiado para la edad de {childAge} años\n- Incluye el nombre del niño {childName} como el personaje principal\n- El cuento debe contener valores positivos y moral\n- La longitud del cuento debe ser aproximadamente {maxWords} palabras\n- Usa un lenguaje simple y comprensible\n- El cuento debe ser atractivo y cautivador\n- Escribe el cuento en español",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "fr": {
+    "language": "fr",
+    "template": "Crée un conte de fées bienveillant et éducatif pour un enfant nommé {childName}, qui a {childAge} ans.\nSujet du conte : {topic}.\n\nExigences :\n- Le conte doit être approprié pour l'âge de {childAge} ans\n- Inclus le nom de l'enfant {childName} comme personnage principal\n- Le conte doit contenir des valeurs positives et une morale\n- La longueur du conte doit être d'environ {maxWords} mots\n- Utilise un langage simple et compréhensible\n- Le conte doit être engageant et captivant\n- Écris le conte en français",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "de": {
+    "language": "de",
+    "template": "Erstelle ein freundliches und lehrreiches Märchen für ein Kind namens {childName}, das {childAge} Jahre alt ist.\nMärchenthema: {topic}.\n\nAnforderungen:\n- Das Märchen sollte für das Alter von {childAge} Jahren geeignet sein\n- Füge den Namen des Kindes {childName} als Hauptfigur ein\n- Das Märchen sollte positive Werte und Moral enthalten\n- Die Märchenlänge sollte etwa {maxWords} Wörter betragen\n- Verwende eine einfache und verständliche Sprache\n- Das Märchen sollte spannend und fesselnd sein\n- Schreibe das Märchen auf Deutsch",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "it": {
+    "language": "it",
+    "template": "Crea una favola gentile ed educativa per un bambino di nome {childName}, che ha {childAge} anni.\nArgomento della favola: {topic}.\n\nRequisiti:\n- La favola deve essere appropriata per l'età di {childAge} anni\n- Includi il nome del bambino {childName} come personaggio principale\n- La favola deve contenere valori positivi e morale\n- La lunghezza della favola dovrebbe essere di circa {maxWords} parole\n- Usa un linguaggio semplice e comprensibile\n- La favola deve essere coinvolgente e accattivante\n- Scrivi la favola in italiano",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "zh": {
+    "language": "zh",
+    "template": "为一个名叫{childName}、{childAge}岁的孩子创作一个善良且富有教育意义的童话故事。\n故事主题：{topic}。\n\n要求：\n- 故事应该适合{childAge}岁的年龄\n- 将孩子的名字{childName}作为主角\n- 故事应该包含积极的价值观和道德\n- 故事长度应该大约{maxWords}字\n- 使用简单易懂的语言\n- 故事应该引人入胜\n- 用中文写故事",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "ja": {
+    "language": "ja",
+    "template": "{childName}という名前の{childAge}歳の子供のために、優しくて教育的な童話を作ってください。\n物語のテーマ：{topic}。\n\n要件：\n- 物語は{childAge}歳の年齢に適している必要があります\n- 子供の名前{childName}を主人公として含めてください\n- 物語には前向きな価値観と道徳が含まれている必要があります\n- 物語の長さは約{maxWords}文字である必要があります\n- シンプルで理解しやすい言葉を使ってください\n- 物語は魅力的で心をつかむものである必要があります\n- 日本語で物語を書いてください",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "uk": {
+    "language": "uk",
+    "template": "Створи добру і повчальну казку для дитини на ім'я {childName}, якій {childAge} років.\nТема казки: {topic}.\n\nВимоги:\n- Казка має бути придатною для періоду {childAge} років\n- Включи ім'я дитини {childName} як головного героя\n- Казка має містити позитивні цінності та мораль\n- Довжина казки має бути приблизно {maxWords} слів\n- Використовуй просту та зрозумілу мову\n- Казка має бути цікавою та захоплюючою\n- Напиши казку українською мовою",
+    "maxWords": 1250,
+    "temperature": 0.8
+  },
+  "ar": {
+    "language": "ar",
+    "template": "أنشئ حكاية خيالية لطيفة وتعليمية لطفل يُدعى {childName}، عمره {childAge} سنة.\nموضوع الحكاية: {topic}.\n\nالمتطلبات:\n- يجب أن تكون الحكاية مناسبة لعمر {childAge} سنة\n- اجعل اسم الطفل {childName} الشخصية الرئيسية\n- يجب أن تحتوي الحكاية على قيم إيجابية وأخلاق حميدة\n- يجب أن يكون طول الحكاية حوالي {maxWords} كلمة\n- استخدم لغة بسيطة ومفهومة\n- يجب أن تكون الحكاية جذابة ومثيرة للاهتمام\n- اكتب الحكاية باللغة العربية فقط\n- يجب استخدام اللغة العربية الفصحى المبسطة",
+    "maxWords": 1250,
+    "temperature": 0.8
+  }
+}

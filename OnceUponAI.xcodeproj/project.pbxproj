@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4DAB64FE2EA8B1FE00B647C9 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DAB64FD2EA8B1FE00B647C9 /* StoreKit.framework */; };
+		4DB520D22E70341000204C84 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4DB520D12E70341000204C84 /* Localizable.xcstrings */; };
+		4DD9CB3B2F694899004646CD /* Config.xcconfig in Sources */ = {isa = PBXBuildFile; fileRef = 4DD9CB3A2F694893004646CD /* Config.xcconfig */; };
+		4DFA7BB32F20B92F002858ED /* OneUponStoreKit.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 4DFA7BB22F20B92F002858ED /* OneUponStoreKit.storekit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		4D21750E2E55DB480085EB69 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,14 +31,32 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		4D2174FC2E55DB460085EB69 /* OnceUponAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OnceUponAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D2174FC2E55DB460085EB69 /* OnceUpon.AI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OnceUpon.AI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D21750D2E55DB480085EB69 /* OnceUponAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OnceUponAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D2175172E55DB480085EB69 /* OnceUponAIUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OnceUponAIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4DAB64FD2EA8B1FE00B647C9 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		4DB520D12E70341000204C84 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		4DD9CB3A2F694893004646CD /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		4DFA7BB22F20B92F002858ED /* OneUponStoreKit.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = OneUponStoreKit.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4DB520C52E6EC9A100204C84 /* Exceptions for "OnceUponAI" folder in "OnceUpon.AI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				Untitled.swift,
+			);
+			target = 4D2174FB2E55DB460085EB69 /* OnceUpon.AI */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4D2174FE2E55DB460085EB69 /* OnceUponAI */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4DB520C52E6EC9A100204C84 /* Exceptions for "OnceUponAI" folder in "OnceUpon.AI" target */,
+			);
 			path = OnceUponAI;
 			sourceTree = "<group>";
 		};
@@ -52,6 +77,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4DAB64FE2EA8B1FE00B647C9 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,9 +101,13 @@
 		4D2174F32E55DB460085EB69 = {
 			isa = PBXGroup;
 			children = (
+				4DFA7BB22F20B92F002858ED /* OneUponStoreKit.storekit */,
+				4DB520D12E70341000204C84 /* Localizable.xcstrings */,
+				4DD9CB3A2F694893004646CD /* Config.xcconfig */,
 				4D2174FE2E55DB460085EB69 /* OnceUponAI */,
 				4D2175102E55DB480085EB69 /* OnceUponAITests */,
 				4D21751A2E55DB480085EB69 /* OnceUponAIUITests */,
+				4DAB64FC2EA8B1FE00B647C9 /* Frameworks */,
 				4D2174FD2E55DB460085EB69 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -85,19 +115,27 @@
 		4D2174FD2E55DB460085EB69 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				4D2174FC2E55DB460085EB69 /* OnceUponAI.app */,
+				4D2174FC2E55DB460085EB69 /* OnceUpon.AI.app */,
 				4D21750D2E55DB480085EB69 /* OnceUponAITests.xctest */,
 				4D2175172E55DB480085EB69 /* OnceUponAIUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
+		4DAB64FC2EA8B1FE00B647C9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4DAB64FD2EA8B1FE00B647C9 /* StoreKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		4D2174FB2E55DB460085EB69 /* OnceUponAI */ = {
+		4D2174FB2E55DB460085EB69 /* OnceUpon.AI */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 4D2175212E55DB480085EB69 /* Build configuration list for PBXNativeTarget "OnceUponAI" */;
+			buildConfigurationList = 4D2175212E55DB480085EB69 /* Build configuration list for PBXNativeTarget "OnceUpon.AI" */;
 			buildPhases = (
 				4D2174F82E55DB460085EB69 /* Sources */,
 				4D2174F92E55DB460085EB69 /* Frameworks */,
@@ -110,11 +148,11 @@
 			fileSystemSynchronizedGroups = (
 				4D2174FE2E55DB460085EB69 /* OnceUponAI */,
 			);
-			name = OnceUponAI;
+			name = OnceUpon.AI;
 			packageProductDependencies = (
 			);
 			productName = OnceUponAI;
-			productReference = 4D2174FC2E55DB460085EB69 /* OnceUponAI.app */;
+			productReference = 4D2174FC2E55DB460085EB69 /* OnceUpon.AI.app */;
 			productType = "com.apple.product-type.application";
 		};
 		4D21750C2E55DB480085EB69 /* OnceUponAITests */ = {
@@ -171,7 +209,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1620;
-				LastUpgradeCheck = 1620;
+				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					4D2174FB2E55DB460085EB69 = {
 						CreatedOnToolsVersion = 16.2;
@@ -192,6 +230,15 @@
 			knownRegions = (
 				en,
 				Base,
+				ar,
+				"zh-Hant",
+				fr,
+				ru,
+				es,
+				de,
+				it,
+				ja,
+				uk,
 			);
 			mainGroup = 4D2174F32E55DB460085EB69;
 			minimizedProjectReferenceProxies = 1;
@@ -200,7 +247,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				4D2174FB2E55DB460085EB69 /* OnceUponAI */,
+				4D2174FB2E55DB460085EB69 /* OnceUpon.AI */,
 				4D21750C2E55DB480085EB69 /* OnceUponAITests */,
 				4D2175162E55DB480085EB69 /* OnceUponAIUITests */,
 			);
@@ -212,6 +259,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4DFA7BB32F20B92F002858ED /* OneUponStoreKit.storekit in Resources */,
+				4DB520D22E70341000204C84 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,6 +285,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4DD9CB3B2F694899004646CD /* Config.xcconfig in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -258,12 +308,12 @@
 /* Begin PBXTargetDependency section */
 		4D21750F2E55DB480085EB69 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 4D2174FB2E55DB460085EB69 /* OnceUponAI */;
+			target = 4D2174FB2E55DB460085EB69 /* OnceUpon.AI */;
 			targetProxy = 4D21750E2E55DB480085EB69 /* PBXContainerItemProxy */;
 		};
 		4D2175192E55DB480085EB69 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 4D2174FB2E55DB460085EB69 /* OnceUponAI */;
+			target = 4D2174FB2E55DB460085EB69 /* OnceUpon.AI */;
 			targetProxy = 4D2175182E55DB480085EB69 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -274,6 +324,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -303,7 +354,9 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = JNHWQ69LYG;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -325,7 +378,9 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -335,6 +390,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -364,7 +420,9 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = JNHWQ69LYG;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -379,23 +437,30 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
 		};
 		4D2175222E55DB480085EB69 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4DD9CB3A2F694893004646CD /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = OnceUponAI/OnceUponAI.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"OnceUponAI/Preview Content\"";
-				DEVELOPMENT_TEAM = JNHWQ69LYG;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OnceUponAI/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -404,8 +469,7 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -424,17 +488,23 @@
 		};
 		4D2175232E55DB480085EB69 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4DD9CB3A2F694893004646CD /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = OnceUponAI/OnceUponAI.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"OnceUponAI/Preview Content\"";
 				DEVELOPMENT_TEAM = JNHWQ69LYG;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OnceUponAI/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -443,14 +513,13 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.1;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "Infinity-Dev.OnceUponAI";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.infinity-dev.onceuponai";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
@@ -463,11 +532,12 @@
 		};
 		4D2175252E55DB480085EB69 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4DD9CB3A2F694893004646CD /* Config.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JNHWQ69LYG;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				MACOSX_DEPLOYMENT_TARGET = 15.1;
@@ -486,11 +556,12 @@
 		};
 		4D2175262E55DB480085EB69 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4DD9CB3A2F694893004646CD /* Config.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JNHWQ69LYG;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				MACOSX_DEPLOYMENT_TARGET = 15.1;
@@ -509,10 +580,11 @@
 		};
 		4D2175282E55DB480085EB69 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4DD9CB3A2F694893004646CD /* Config.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JNHWQ69LYG;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				MACOSX_DEPLOYMENT_TARGET = 15.1;
@@ -531,10 +603,11 @@
 		};
 		4D2175292E55DB480085EB69 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4DD9CB3A2F694893004646CD /* Config.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JNHWQ69LYG;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				MACOSX_DEPLOYMENT_TARGET = 15.1;
@@ -563,7 +636,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		4D2175212E55DB480085EB69 /* Build configuration list for PBXNativeTarget "OnceUponAI" */ = {
+		4D2175212E55DB480085EB69 /* Build configuration list for PBXNativeTarget "OnceUpon.AI" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4D2175222E55DB480085EB69 /* Debug */,
