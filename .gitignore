@@ -5,3 +5,4 @@ DerivedData/
 *.xcuserstate
 build/
 *.ipa
+Config.xcconfig
