@@ -254,6 +254,11 @@ struct AppRootView: View {
                 withAnimation { showingPaywall = true }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(
+            for: NSNotification.Name("ShowPaywall")
+        )) { _ in
+            withAnimation { showingPaywall = true }
+        }
     }
 
     private var checkingView: some View {
@@ -286,8 +291,19 @@ struct AppRootView: View {
             isCheckingSubscription = true
         }
 
-        await subscriptionManager.loadProducts()
-        await subscriptionManager.checkSubscriptionStatus()
+        // Таймаут 8 секунд — если StoreKit завис, не ждём вечно
+        let checkTask = Task {
+            await subscriptionManager.loadProducts()
+            await subscriptionManager.checkSubscriptionStatus()
+        }
+
+        let timeoutTask = Task {
+            try? await Task.sleep(nanoseconds: 8_000_000_000)
+            checkTask.cancel()
+        }
+
+        await checkTask.value
+        timeoutTask.cancel()
 
         await MainActor.run {
             isCheckingSubscription = false
@@ -1152,6 +1168,7 @@ struct ContentView: View {
                 .frame(width: geometry.size.width, height: geometry.size.height)
                 .offset(x: showMenu ? menuWidth : 0)
                 .disabled(showMenu)
+                .id(selectedView)
                 .animation(.spring(response: 0.4, dampingFraction: 0.8), value: showMenu)
                 
                 if showMenu {
@@ -1289,8 +1306,19 @@ struct PaywallView: View {
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                             HStack(spacing: 15) {
-                                Button(String(localized: "terms_of_service")) { }.font(.caption2).foregroundColor(.blue)
-                                Button(String(localized: "privacy_policy")) { }.font(.caption2).foregroundColor(.blue)
+                                Button(String(localized: "terms_of_service")) {
+                                    if let url = URL(string: "https://lagra2105.github.io/onceuponai-legal/terms-of-service.html") {
+                                        UIApplication.shared.open(url)
+                                    }
+                                }
+                                .font(.caption2).foregroundColor(.blue)
+                                
+                                Button(String(localized: "privacy_policy")) {
+                                    if let url = URL(string: "https://lagra2105.github.io/onceuponai-legal/privacy-policy.html") {
+                                        UIApplication.shared.open(url)
+                                    }
+                                }
+                                .font(.caption2).foregroundColor(.blue)
                             }
                         }
                         .multilineTextAlignment(.center)
@@ -1451,17 +1479,6 @@ struct MainView: View {
                             VStack(spacing: isLandscape ? 8 : 15) {
                                 HStack {
                                     Spacer()
-                                    //Button(action: { showingLanguageSelector = true }) {
-                                      //  HStack(spacing: 8) {
-                                        //Text(settingsManager.selectedLanguage.flag).font(//.title2)
-                                         //   Text(settingsManager.selectedLanguage.name)
-                                          //      .font(.subheadline)
-                                          //      .foregroundColor(.primary)
-                                       // }
-                                       // .padding(.horizontal, 16)
-                                       // .padding(.vertical, 8)
-                                    //}
-                                   // .glassCard(cornerRadius: 20)
                                     Button(action: { showingLanguageSelector = true }) {
                                         HStack(spacing: 8) {
                                             Image(systemName: "book.fill")
@@ -1533,15 +1550,15 @@ struct MainView: View {
                                         }
                                 }
                                 
-                                .overlay {
-                                    if isGenerating && !networkMonitor.isConnected {
-                                        NoInternetView {
+                               // .overlay {
+                                //    if isGenerating && !networkMonitor.isConnected {
+                                 //       NoInternetView {
                                             // onRetry — просто закрываем оверлей
-                                            isGenerating = false
-                                        }
-                                        .transition(.opacity)
-                                    }
-                                }
+                                   //         isGenerating = false
+                                   //     }
+                                   //     .transition(.opacity)
+                                   // }
+                             //   }
                                 
                                 VStack(alignment: .leading, spacing: 8) {
                                     Text(String(localized: "Subject"))
@@ -1655,6 +1672,14 @@ struct MainView: View {
                         }
                     }
                     .onTapGesture { focusedField = nil }
+                    if !networkMonitor.isConnected && isGenerating {
+                                            NoInternetView {
+                                                isGenerating = false
+                                            }
+                                            .transition(.opacity)
+                                            .animation(.easeInOut, value: isGenerating)
+                                            .zIndex(10)
+                                        }
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
@@ -1665,6 +1690,18 @@ struct MainView: View {
                         withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { showMenu.toggle() }
                     }) {
                         Image(systemName: "line.3.horizontal").font(.title2).foregroundColor(.primary)
+                    }
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: {
+                        NotificationCenter.default.post(
+                            name: NSNotification.Name("ShowPaywall"),
+                            object: nil
+                        )
+                    }) {
+                        Image(systemName: "crown.fill")
+                            .font(.title2)
+                            .foregroundColor(.yellow)
                     }
                 }
             }
@@ -3254,16 +3291,20 @@ final class SubscriptionStatusManager: ObservableObject {
     
     // ── Check Subscription Status ──
     func checkSubscriptionStatus() async {
-        guard !isCheckingStatus else { return }
+        // Если уже проверяем — ждём 0.5 сек и повторяем попытку один раз
+        if isCheckingStatus {
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            guard !isCheckingStatus else { return }
+        }
         isCheckingStatus = true
         defer { isCheckingStatus = false }
-        
+
         var latestTransaction: StoreKit.Transaction?
-        
+
         for await result in StoreKit.Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
             guard transaction.revocationDate == nil else { continue }
-            
+
             if subscriptionProductIDs.contains(transaction.productID) {
                 if let current = latestTransaction {
                     let currentExpiry = current.expirationDate ?? .distantPast
@@ -3274,7 +3315,7 @@ final class SubscriptionStatusManager: ObservableObject {
                 }
             }
         }
-        
+
         if let transaction = latestTransaction,
            let expirationDate = transaction.expirationDate,
            expirationDate > Date() {
@@ -3350,3 +3391,17 @@ enum SubscriptionError: LocalizedError {
     }
 }
 
+
+
+
+// MARK: - @main entry point
+/*
+@main
+struct YourApp: App {
+    var body: some Scene {
+        WindowGroup {
+            AppRootView()
+        }
+    }
+}
+*/
